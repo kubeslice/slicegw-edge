@@ -17,7 +17,7 @@
 #limitations under the License.
 ##########################################################
 
-FROM golang:1.26.12-alpine3.25 AS gobuilder
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.25 AS gobuilder
 
 # Install git.
 
@@ -38,7 +38,7 @@ COPY . .
 
 RUN go mod download &&\
     go env -w GOPRIVATE=github.com/kubeslice && \
-    CGO_ENABLED=1 GOOS=linux GOARCH=${TARGETARCH} GO111MODULE=on go build -a -o bin/kubeslice-gateway-edge main.go
+    CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} GO111MODULE=on go build -a -o bin/kubeslice-gateway-edge main.go
 
 
 # Build reduced image from base alpine
